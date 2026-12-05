@@ -1,5 +1,7 @@
 # l5x-linter-js
 
+[![ci](https://github.com/andrew-myers-collab/l5x-linter-js/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/l5x-linter-js/actions/workflows/ci.yml)
+
 A PLC project export can hold tags that nothing uses, names that break the site rules, alarms with no operator text, and logic with no comments. Usually nobody sees these until a code review or a fault on the floor. `l5x-linter-js` reads an L5X (XML) controller project export, builds a model of its tags, programs, routines, rungs, and alarms, and reports each finding with a rule ID, a location, and a severity. It is a JavaScript port of `l5x-linter` (Python), with the same rules and the same results on the same data. It is a static checker for the rules listed below only. It does not prove that logic is correct and does not claim conformance to any standard.
 
 ## Quick start
