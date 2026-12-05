@@ -1,0 +1,7 @@
+routine                  type  count  commented  coverage
+MainProgram/MainRoutine  RLL   6      4          66.7%
+MainProgram/Conveyor     RLL   4      1          25.0%
+MainProgram/Calc         ST    5      3          60.0%
+MainProgram/Blend        FBD   0      0          n/a
+MainProgram/Sequence     SFC   0      0          n/a
+Packaging/Pack_Main      RLL   1      1          100.0%

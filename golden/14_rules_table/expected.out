@@ -1,0 +1,15 @@
+L5X001 warning  tag is never referenced in logic and has no external access
+L5X002 info     tag is never referenced in logic but may be used outside it (HMI access, alarm, produced/consumed)
+L5X010 warning  name does not match the naming regex for its kind (tag, program, routine)
+L5X011 error    name is longer than max_length
+L5X012 error    two names in one scope differ only by case
+L5X020 error    alarm has no message text (digital DM, or an enabled analog limit)
+L5X030 warning  routine has no description
+L5X031 warning  RLL rung has no comment
+L5X032 warning  routine comment coverage is below min_rung_comment_pct
+L5X033 warning  program has no description
+L5X034 info     tag has no description (off by default; --enable L5X034)
+L5X040 error    alias target base tag does not exist in scope
+L5X041 error    operand in logic is not a declared tag, AOI name, or data type name
+L5X090 error    file is not readable as an L5X controller project
+L5X091 info     SFC or unknown routine type; its references are not read

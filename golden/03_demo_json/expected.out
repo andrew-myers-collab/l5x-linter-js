@@ -1,0 +1,130 @@
+{
+  "file": "input.L5X",
+  "findings": [
+    {
+      "id": "L5X001",
+      "severity": "warning",
+      "location": "Packaging/Local_Count",
+      "message": "tag is never referenced in logic"
+    },
+    {
+      "id": "L5X001",
+      "severity": "warning",
+      "location": "Spare_Bool",
+      "message": "tag is never referenced in logic"
+    },
+    {
+      "id": "L5X002",
+      "severity": "info",
+      "location": "HMI_Setpoint",
+      "message": "tag is not referenced in logic (external use possible)"
+    },
+    {
+      "id": "L5X010",
+      "severity": "warning",
+      "location": "Motor__Speed",
+      "message": "name does not match the tag naming rule"
+    },
+    {
+      "id": "L5X010",
+      "severity": "warning",
+      "location": "tank_temp",
+      "message": "name does not match the tag naming rule"
+    },
+    {
+      "id": "L5X011",
+      "severity": "error",
+      "location": "Conveyor_Infeed_Photo_Eye_Block_Delay_Tmr",
+      "message": "name has 41 characters; limit is 40"
+    },
+    {
+      "id": "L5X012",
+      "severity": "error",
+      "location": "LINE_SPEED",
+      "message": "name differs only by case from 'Line_Speed'"
+    },
+    {
+      "id": "L5X020",
+      "severity": "error",
+      "location": "Low_Flow_Alm",
+      "message": "digital alarm has no DM message text"
+    },
+    {
+      "id": "L5X020",
+      "severity": "error",
+      "location": "Tank_Level_Alm/H",
+      "message": "analog limit H is enabled but has no message text"
+    },
+    {
+      "id": "L5X030",
+      "severity": "warning",
+      "location": "MainProgram/Conveyor",
+      "message": "routine has no description"
+    },
+    {
+      "id": "L5X031",
+      "severity": "warning",
+      "location": "MainProgram/Conveyor rung 1",
+      "message": "rung has no comment"
+    },
+    {
+      "id": "L5X031",
+      "severity": "warning",
+      "location": "MainProgram/Conveyor rung 2",
+      "message": "rung has no comment"
+    },
+    {
+      "id": "L5X031",
+      "severity": "warning",
+      "location": "MainProgram/Conveyor rung 3",
+      "message": "rung has no comment"
+    },
+    {
+      "id": "L5X031",
+      "severity": "warning",
+      "location": "MainProgram/MainRoutine rung 2",
+      "message": "rung has no comment"
+    },
+    {
+      "id": "L5X031",
+      "severity": "warning",
+      "location": "MainProgram/MainRoutine rung 5",
+      "message": "rung has no comment"
+    },
+    {
+      "id": "L5X032",
+      "severity": "warning",
+      "location": "MainProgram/Conveyor",
+      "message": "comment coverage 25.0% is below 50%"
+    },
+    {
+      "id": "L5X033",
+      "severity": "warning",
+      "location": "Packaging",
+      "message": "program has no description"
+    },
+    {
+      "id": "L5X040",
+      "severity": "error",
+      "location": "Bad_Alias",
+      "message": "alias target 'Missing_Tag' does not exist in scope"
+    },
+    {
+      "id": "L5X041",
+      "severity": "error",
+      "location": "MainProgram/Conveyor rung 2",
+      "message": "operand 'Ghost_Tag' is not a declared tag"
+    },
+    {
+      "id": "L5X091",
+      "severity": "info",
+      "location": "MainProgram/Sequence",
+      "message": "SFC routine not analyzed; L5X001 results may be incomplete"
+    }
+  ],
+  "counts": {
+    "error": 6,
+    "warning": 12,
+    "info": 2
+  }
+}

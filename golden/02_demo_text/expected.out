@@ -1,0 +1,22 @@
+L5X001 warning  Packaging/Local_Count  tag is never referenced in logic
+L5X001 warning  Spare_Bool  tag is never referenced in logic
+L5X002 info     HMI_Setpoint  tag is not referenced in logic (external use possible)
+L5X010 warning  Motor__Speed  name does not match the tag naming rule
+L5X010 warning  tank_temp  name does not match the tag naming rule
+L5X011 error    Conveyor_Infeed_Photo_Eye_Block_Delay_Tmr  name has 41 characters; limit is 40
+L5X012 error    LINE_SPEED  name differs only by case from 'Line_Speed'
+L5X020 error    Low_Flow_Alm  digital alarm has no DM message text
+L5X020 error    Tank_Level_Alm/H  analog limit H is enabled but has no message text
+L5X030 warning  MainProgram/Conveyor  routine has no description
+L5X031 warning  MainProgram/Conveyor rung 1  rung has no comment
+L5X031 warning  MainProgram/Conveyor rung 2  rung has no comment
+L5X031 warning  MainProgram/Conveyor rung 3  rung has no comment
+L5X031 warning  MainProgram/MainRoutine rung 2  rung has no comment
+L5X031 warning  MainProgram/MainRoutine rung 5  rung has no comment
+L5X032 warning  MainProgram/Conveyor  comment coverage 25.0% is below 50%
+L5X033 warning  Packaging  program has no description
+L5X040 error    Bad_Alias  alias target 'Missing_Tag' does not exist in scope
+L5X041 error    MainProgram/Conveyor rung 2  operand 'Ghost_Tag' is not a declared tag
+L5X091 info     MainProgram/Sequence  SFC routine not analyzed; L5X001 results may be incomplete
+findings: 6 error, 12 warning, 2 info
+routines not analyzed: 1 (SFC)

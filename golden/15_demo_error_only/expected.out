@@ -1,0 +1,8 @@
+L5X011 error    Conveyor_Infeed_Photo_Eye_Block_Delay_Tmr  name has 41 characters; limit is 40
+L5X012 error    LINE_SPEED  name differs only by case from 'Line_Speed'
+L5X020 error    Low_Flow_Alm  digital alarm has no DM message text
+L5X020 error    Tank_Level_Alm/H  analog limit H is enabled but has no message text
+L5X040 error    Bad_Alias  alias target 'Missing_Tag' does not exist in scope
+L5X041 error    MainProgram/Conveyor rung 2  operand 'Ghost_Tag' is not a declared tag
+findings: 6 error, 0 warning, 0 info
+routines not analyzed: 1 (SFC)

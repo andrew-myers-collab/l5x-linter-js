@@ -1,0 +1,47 @@
+{
+  "file": "input.L5X",
+  "routines": [
+    {
+      "location": "MainProgram/MainRoutine",
+      "type": "RLL",
+      "count": 6,
+      "commented": 4,
+      "coverage": 66.7
+    },
+    {
+      "location": "MainProgram/Conveyor",
+      "type": "RLL",
+      "count": 4,
+      "commented": 1,
+      "coverage": 25.0
+    },
+    {
+      "location": "MainProgram/Calc",
+      "type": "ST",
+      "count": 5,
+      "commented": 3,
+      "coverage": 60.0
+    },
+    {
+      "location": "MainProgram/Blend",
+      "type": "FBD",
+      "count": 0,
+      "commented": 0,
+      "coverage": null
+    },
+    {
+      "location": "MainProgram/Sequence",
+      "type": "SFC",
+      "count": 0,
+      "commented": 0,
+      "coverage": null
+    },
+    {
+      "location": "Packaging/Pack_Main",
+      "type": "RLL",
+      "count": 1,
+      "commented": 1,
+      "coverage": 100.0
+    }
+  ]
+}

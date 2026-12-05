@@ -1,0 +1,1 @@
+{"tag": "^[A-Z][a-z_]+$", "max_length": 10, "min_rung_comment_pct": 60, "ignored_key": 1}

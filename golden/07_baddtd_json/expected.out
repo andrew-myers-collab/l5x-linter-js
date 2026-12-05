@@ -1,0 +1,16 @@
+{
+  "file": "input.L5X",
+  "findings": [
+    {
+      "id": "L5X090",
+      "severity": "error",
+      "location": "input.L5X",
+      "message": "DTD or entity declaration found; refused"
+    }
+  ],
+  "counts": {
+    "error": 1,
+    "warning": 0,
+    "info": 0
+  }
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE RSLogix5000Content [<!ENTITY demo "DEMO">]>
+<RSLogix5000Content TargetType="Controller">
+<Controller Name="&demo;" />
+</RSLogix5000Content>

@@ -1,0 +1,12 @@
+routine           type  count  commented  coverage
+Line_A/Main       RLL   4      2          50.0%
+Line_A/Calc       ST    5      3          60.0%
+Line_A/Sixteen    ST    16     1          6.2%
+Line_A/Empty_St   ST    0      0          n/a
+Line_A/Thirds     RLL   3      1          33.3%
+Line_A/Half       RLL   2      1          50.0%
+Line_A/Blocks     FBD   0      0          n/a
+Line_A/Odd_Type   XYZ   0      0          n/a
+Line_A/No_Type          0      0          n/a
+Line_A/main       RLL   1      0          0.0%
+line_a/Bad__Name  RLL   1      1          100.0%

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="1.00" TargetName="CLEAN_PLC1" TargetType="Controller" ContainsContext="false">
+<Controller Use="Target" Name="CLEAN_PLC1" ProcessorType="DEMO-CPU">
+<DataTypes>
+</DataTypes>
+<AddOnInstructionDefinitions>
+</AddOnInstructionDefinitions>
+<Tags>
+<Tag Name="Start_PB" TagType="Base" DataType="BOOL" ExternalAccess="Read/Write">
+<Description><![CDATA[Start push button]]></Description>
+</Tag>
+<Tag Name="Stop_PB" TagType="Base" DataType="BOOL" ExternalAccess="Read/Write">
+<Description><![CDATA[Stop push button]]></Description>
+</Tag>
+<Tag Name="Motor_Run" TagType="Base" DataType="BOOL" ExternalAccess="Read/Write">
+<Description><![CDATA[Main motor run]]></Description>
+</Tag>
+<Tag Name="Run_Lamp" TagType="Alias" AliasFor="Motor_Run" ExternalAccess="Read/Write">
+<Description><![CDATA[Run lamp, alias of Motor_Run]]></Description>
+</Tag>
+<Tag Name="Tank_Level" TagType="Base" DataType="REAL" ExternalAccess="Read/Write">
+<Description><![CDATA[Tank level raw]]></Description>
+</Tag>
+<Tag Name="Flow_Rate" TagType="Base" DataType="REAL" ExternalAccess="Read/Write">
+<Description><![CDATA[Flow rate]]></Description>
+</Tag>
+<Tag Name="Valve_Cmd" TagType="Base" DataType="REAL" ExternalAccess="Read/Write">
+<Description><![CDATA[Valve command]]></Description>
+</Tag>
+<Tag Name="Low_Flow_Alm" TagType="Base" DataType="ALARM_DIGITAL" ExternalAccess="Read/Write">
+<Description><![CDATA[Low flow alarm]]></Description>
+<Data Format="Alarm">
+<AlarmDigitalParameters Severity="500" />
+<AlarmConfig><Messages><Message Type="DM"><Text><![CDATA[Flow low]]></Text></Message></Messages></AlarmConfig>
+</Data>
+</Tag>
+<Tag Name="Tank_Level_Alm" TagType="Base" DataType="ALARM_ANALOG" ExternalAccess="Read/Write">
+<Description><![CDATA[Tank level alarm]]></Description>
+<Data Format="Alarm">
+<AlarmAnalogParameters HHEnabled="true" HEnabled="false" LEnabled="true" LLEnabled="false" />
+<AlarmConfig><Messages><Message Type="HH"><Text><![CDATA[Tank level high high]]></Text></Message><Message Type="L"><Text><![CDATA[Tank level low]]></Text></Message></Messages></AlarmConfig>
+</Data>
+</Tag>
+</Tags>
+<Programs>
+<Program Name="MainProgram" MainRoutineName="MainProgram_Main" Type="Normal">
+<Description><![CDATA[Main line logic]]></Description>
+<Tags>
+<Tag Name="Level_Pct" TagType="Base" DataType="REAL" ExternalAccess="Read/Write">
+<Description><![CDATA[Tank level in percent]]></Description>
+</Tag>
+</Tags>
+<Routines>
+<Routine Name="MainRoutine" Type="RLL">
+<Description><![CDATA[Motor start/stop]]></Description>
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment><![CDATA[Start/stop seal-in through the run lamp alias]]></Comment>
+<Text><![CDATA[[XIC(Start_PB),XIC(Run_Lamp)]XIO(Stop_PB)OTE(Run_Lamp);]]></Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Comment><![CDATA[Stop on alarms]]></Comment>
+<Text><![CDATA[[XIC(Low_Flow_Alm.InAlarm),XIC(Tank_Level_Alm.InAlarm)]OTU(Run_Lamp);]]></Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Comment><![CDATA[Copy flow rate to the valve]]></Comment>
+<Text><![CDATA[MOV(Flow_Rate,Valve_Cmd);]]></Text>
+</Rung>
+</RLLContent>
+</Routine>
+<Routine Name="Calc" Type="ST">
+<Description><![CDATA[Level scaling]]></Description>
+<STContent>
+<Line Number="0"><![CDATA[// Scale the tank level]]></Line>
+<Line Number="1"><![CDATA[Level_Pct := Tank_Level / 10.0; // percent]]></Line>
+</STContent>
+</Routine>
+<Routine Name="Blend" Type="FBD">
+<Description><![CDATA[Valve blend]]></Description>
+<FBDContent SheetSize="Letter">
+<Sheet Number="1">
+<IRef ID="0" X="100" Y="100" Operand="Flow_Rate" />
+<ORef ID="1" X="300" Y="100" Operand="Valve_Cmd" />
+</Sheet>
+</FBDContent>
+</Routine>
+</Routines>
+</Program>
+</Programs>
+</Controller>
+</RSLogix5000Content>

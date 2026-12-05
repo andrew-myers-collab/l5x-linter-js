@@ -1,0 +1,7 @@
+{
+  "tag": "^[A-Z][A-Za-z0-9]*(_[A-Z0-9][A-Za-z0-9]*)*$",
+  "program": "^[A-Z][A-Za-z0-9]*(_[A-Z0-9][A-Za-z0-9]*)*$",
+  "routine": "^[A-Z][A-Za-z0-9]*(_[A-Z0-9][A-Za-z0-9]*)*$",
+  "max_length": 40,
+  "min_rung_comment_pct": 50
+}

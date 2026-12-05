@@ -1,0 +1,364 @@
+{
+  "file": "input.L5X",
+  "findings": [
+    {
+      "id": "L5X001",
+      "severity": "warning",
+      "location": "Line_A/Commented_Name",
+      "message": "tag is never referenced in logic"
+    },
+    {
+      "id": "L5X001",
+      "severity": "warning",
+      "location": "Line_A/Local_Gone",
+      "message": "tag is never referenced in logic"
+    },
+    {
+      "id": "L5X001",
+      "severity": "warning",
+      "location": "Line_A/Quoted_Name",
+      "message": "tag is never referenced in logic"
+    },
+    {
+      "id": "L5X001",
+      "severity": "warning",
+      "location": "Plain_Unused",
+      "message": "tag is never referenced in logic"
+    },
+    {
+      "id": "L5X002",
+      "severity": "info",
+      "location": "Cons_Tag",
+      "message": "tag is not referenced in logic (external use possible)"
+    },
+    {
+      "id": "L5X002",
+      "severity": "info",
+      "location": "Dig_Alm",
+      "message": "tag is not referenced in logic (external use possible)"
+    },
+    {
+      "id": "L5X002",
+      "severity": "info",
+      "location": "DUP_ONE",
+      "message": "tag is not referenced in logic (external use possible)"
+    },
+    {
+      "id": "L5X002",
+      "severity": "info",
+      "location": "Dup_One",
+      "message": "tag is not referenced in logic (external use possible)"
+    },
+    {
+      "id": "L5X002",
+      "severity": "info",
+      "location": "Mix_Alm",
+      "message": "tag is not referenced in logic (external use possible)"
+    },
+    {
+      "id": "L5X002",
+      "severity": "info",
+      "location": "Read_Only_Tag",
+      "message": "tag is not referenced in logic (external use possible)"
+    },
+    {
+      "id": "L5X002",
+      "severity": "info",
+      "location": "Temp\u00e9rature",
+      "message": "tag is not referenced in logic (external use possible)"
+    },
+    {
+      "id": "L5X010",
+      "severity": "warning",
+      "location": "line_a",
+      "message": "name does not match the program naming rule"
+    },
+    {
+      "id": "L5X010",
+      "severity": "warning",
+      "location": "line_a/Bad__Name",
+      "message": "name does not match the routine naming rule"
+    },
+    {
+      "id": "L5X010",
+      "severity": "warning",
+      "location": "Line_A/main",
+      "message": "name does not match the routine naming rule"
+    },
+    {
+      "id": "L5X010",
+      "severity": "warning",
+      "location": "Temp\u00e9rature",
+      "message": "name does not match the tag naming rule"
+    },
+    {
+      "id": "L5X012",
+      "severity": "error",
+      "location": "DUP_ONE",
+      "message": "name differs only by case from 'Dup_One'"
+    },
+    {
+      "id": "L5X012",
+      "severity": "error",
+      "location": "line_a",
+      "message": "name differs only by case from 'Line_A'"
+    },
+    {
+      "id": "L5X012",
+      "severity": "error",
+      "location": "Line_A/main",
+      "message": "name differs only by case from 'Main'"
+    },
+    {
+      "id": "L5X020",
+      "severity": "error",
+      "location": "Dig_Alm",
+      "message": "digital alarm has no DM message text"
+    },
+    {
+      "id": "L5X020",
+      "severity": "error",
+      "location": "Mix_Alm/HH",
+      "message": "analog limit HH is enabled but has no message text"
+    },
+    {
+      "id": "L5X020",
+      "severity": "error",
+      "location": "Mix_Alm/L",
+      "message": "analog limit L is enabled but has no message text"
+    },
+    {
+      "id": "L5X030",
+      "severity": "warning",
+      "location": "Line_A/main",
+      "message": "routine has no description"
+    },
+    {
+      "id": "L5X030",
+      "severity": "warning",
+      "location": "Line_A/No_Type",
+      "message": "routine has no description"
+    },
+    {
+      "id": "L5X030",
+      "severity": "warning",
+      "location": "Line_A/Sixteen",
+      "message": "routine has no description"
+    },
+    {
+      "id": "L5X031",
+      "severity": "warning",
+      "location": "Line_A/Half rung 1",
+      "message": "rung has no comment"
+    },
+    {
+      "id": "L5X031",
+      "severity": "warning",
+      "location": "Line_A/main rung 0",
+      "message": "rung has no comment"
+    },
+    {
+      "id": "L5X031",
+      "severity": "warning",
+      "location": "Line_A/Main rung 2",
+      "message": "rung has no comment"
+    },
+    {
+      "id": "L5X031",
+      "severity": "warning",
+      "location": "Line_A/Main rung 3",
+      "message": "rung has no comment"
+    },
+    {
+      "id": "L5X031",
+      "severity": "warning",
+      "location": "Line_A/Thirds rung 1",
+      "message": "rung has no comment"
+    },
+    {
+      "id": "L5X031",
+      "severity": "warning",
+      "location": "Line_A/Thirds rung 2",
+      "message": "rung has no comment"
+    },
+    {
+      "id": "L5X032",
+      "severity": "warning",
+      "location": "Line_A/main",
+      "message": "comment coverage 0.0% is below 50%"
+    },
+    {
+      "id": "L5X032",
+      "severity": "warning",
+      "location": "Line_A/Sixteen",
+      "message": "comment coverage 6.2% is below 50%"
+    },
+    {
+      "id": "L5X032",
+      "severity": "warning",
+      "location": "Line_A/Thirds",
+      "message": "comment coverage 33.3% is below 50%"
+    },
+    {
+      "id": "L5X033",
+      "severity": "warning",
+      "location": "line_a",
+      "message": "program has no description"
+    },
+    {
+      "id": "L5X034",
+      "severity": "info",
+      "location": "Cons_Tag",
+      "message": "tag has no description"
+    },
+    {
+      "id": "L5X034",
+      "severity": "info",
+      "location": "DUP_ONE",
+      "message": "tag has no description"
+    },
+    {
+      "id": "L5X034",
+      "severity": "info",
+      "location": "Dup_One",
+      "message": "tag has no description"
+    },
+    {
+      "id": "L5X034",
+      "severity": "info",
+      "location": "Line_A/Commented_Name",
+      "message": "tag has no description"
+    },
+    {
+      "id": "L5X034",
+      "severity": "info",
+      "location": "Line_A/Local_Gone",
+      "message": "tag has no description"
+    },
+    {
+      "id": "L5X034",
+      "severity": "info",
+      "location": "Line_A/Local_Used",
+      "message": "tag has no description"
+    },
+    {
+      "id": "L5X034",
+      "severity": "info",
+      "location": "Line_A/Quoted_Name",
+      "message": "tag has no description"
+    },
+    {
+      "id": "L5X034",
+      "severity": "info",
+      "location": "Line_A/Shared",
+      "message": "tag has no description"
+    },
+    {
+      "id": "L5X034",
+      "severity": "info",
+      "location": "Plain_Unused",
+      "message": "tag has no description"
+    },
+    {
+      "id": "L5X034",
+      "severity": "info",
+      "location": "Prod_Tag",
+      "message": "tag has no description"
+    },
+    {
+      "id": "L5X034",
+      "severity": "info",
+      "location": "Read_Only_Tag",
+      "message": "tag has no description"
+    },
+    {
+      "id": "L5X040",
+      "severity": "error",
+      "location": "Line_A/Local_Gone",
+      "message": "alias target 'Nowhere.Bit' does not exist in scope"
+    },
+    {
+      "id": "L5X041",
+      "severity": "error",
+      "location": "Line_A/Blocks",
+      "message": "operand 'Fbd_Ghost' is not a declared tag"
+    },
+    {
+      "id": "L5X041",
+      "severity": "error",
+      "location": "Line_A/Calc line 2",
+      "message": "operand 'msg' is not a declared tag"
+    },
+    {
+      "id": "L5X041",
+      "severity": "error",
+      "location": "Line_A/Calc line 3",
+      "message": "operand 'x' is not a declared tag"
+    },
+    {
+      "id": "L5X041",
+      "severity": "error",
+      "location": "Line_A/Calc line 3",
+      "message": "operand 'y' is not a declared tag"
+    },
+    {
+      "id": "L5X041",
+      "severity": "error",
+      "location": "Line_A/Main rung 1",
+      "message": "operand 'T' is not a declared tag"
+    },
+    {
+      "id": "L5X041",
+      "severity": "error",
+      "location": "Line_A/Main rung 1",
+      "message": "operand 's' is not a declared tag"
+    },
+    {
+      "id": "L5X041",
+      "severity": "error",
+      "location": "Line_A/Main rung 2",
+      "message": "operand 'Ghost' is not a declared tag"
+    },
+    {
+      "id": "L5X041",
+      "severity": "error",
+      "location": "Line_A/Main rung 2",
+      "message": "operand 'Ghost2' is not a declared tag"
+    },
+    {
+      "id": "L5X041",
+      "severity": "error",
+      "location": "Line_A/Main rung 3",
+      "message": "operand 'Missing_Idx' is not a declared tag"
+    },
+    {
+      "id": "L5X041",
+      "severity": "error",
+      "location": "Line_A/Main rung 3",
+      "message": "operand 'Phantom' is not a declared tag"
+    },
+    {
+      "id": "L5X041",
+      "severity": "error",
+      "location": "Line_A/Sixteen line 1",
+      "message": "operand 'a' is not a declared tag"
+    },
+    {
+      "id": "L5X091",
+      "severity": "info",
+      "location": "Line_A/No_Type",
+      "message": "untyped routine not analyzed; L5X001 results may be incomplete"
+    },
+    {
+      "id": "L5X091",
+      "severity": "info",
+      "location": "Line_A/Odd_Type",
+      "message": "XYZ routine not analyzed; L5X001 results may be incomplete"
+    }
+  ],
+  "counts": {
+    "error": 18,
+    "warning": 21,
+    "info": 20
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "file": "input.L5X",
+  "routines": [
+    {
+      "location": "Line_A/Main",
+      "type": "RLL",
+      "count": 4,
+      "commented": 2,
+      "coverage": 50.0
+    },
+    {
+      "location": "Line_A/Calc",
+      "type": "ST",
+      "count": 5,
+      "commented": 3,
+      "coverage": 60.0
+    },
+    {
+      "location": "Line_A/Sixteen",
+      "type": "ST",
+      "count": 16,
+      "commented": 1,
+      "coverage": 6.2
+    },
+    {
+      "location": "Line_A/Empty_St",
+      "type": "ST",
+      "count": 0,
+      "commented": 0,
+      "coverage": null
+    },
+    {
+      "location": "Line_A/Thirds",
+      "type": "RLL",
+      "count": 3,
+      "commented": 1,
+      "coverage": 33.3
+    },
+    {
+      "location": "Line_A/Half",
+      "type": "RLL",
+      "count": 2,
+      "commented": 1,
+      "coverage": 50.0
+    },
+    {
+      "location": "Line_A/Blocks",
+      "type": "FBD",
+      "count": 0,
+      "commented": 0,
+      "coverage": null
+    },
+    {
+      "location": "Line_A/Odd_Type",
+      "type": "XYZ",
+      "count": 0,
+      "commented": 0,
+      "coverage": null
+    },
+    {
+      "location": "Line_A/No_Type",
+      "type": "",
+      "count": 0,
+      "commented": 0,
+      "coverage": null
+    },
+    {
+      "location": "Line_A/main",
+      "type": "RLL",
+      "count": 1,
+      "commented": 0,
+      "coverage": 0.0
+    },
+    {
+      "location": "line_a/Bad__Name",
+      "type": "RLL",
+      "count": 1,
+      "commented": 1,
+      "coverage": 100.0
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+L5X001 warning  Line_A/Commented_Name  tag is never referenced in logic
+L5X001 warning  Line_A/Local_Gone  tag is never referenced in logic
+L5X001 warning  Line_A/Quoted_Name  tag is never referenced in logic
+L5X001 warning  Plain_Unused  tag is never referenced in logic
+L5X010 warning  Arr_Tag  name does not match the tag naming rule
+L5X010 warning  Chain_A  name does not match the tag naming rule
+L5X010 warning  Chain_B  name does not match the tag naming rule
+L5X010 warning  Chain_C  name does not match the tag naming rule
+L5X010 warning  Cons_Tag  name does not match the tag naming rule
+L5X010 warning  Dig_Alm  name does not match the tag naming rule
+L5X010 warning  DUP_ONE  name does not match the tag naming rule
+L5X010 warning  Dup_One  name does not match the tag naming rule
+L5X010 warning  line_a  name does not match the program naming rule
+L5X010 warning  line_a/Bad__Name  name does not match the routine naming rule
+L5X010 warning  Line_A/Commented_Name  name does not match the tag naming rule
+L5X010 warning  Line_A/Local_Alias  name does not match the tag naming rule
+L5X010 warning  Line_A/Local_Gone  name does not match the tag naming rule
+L5X010 warning  Line_A/Local_Used  name does not match the tag naming rule
+L5X010 warning  Line_A/main  name does not match the routine naming rule
+L5X010 warning  Line_A/Quoted_Name  name does not match the tag naming rule
+L5X010 warning  Mix_Alm  name does not match the tag naming rule
+L5X010 warning  Plain_Unused  name does not match the tag naming rule
+L5X010 warning  Prod_Tag  name does not match the tag naming rule
+L5X010 warning  Read_Only_Tag  name does not match the tag naming rule
+L5X010 warning  Température  name does not match the tag naming rule
+L5X011 error    Line_A/Commented_Name  name has 14 characters; limit is 10
+L5X011 error    Line_A/Local_Alias  name has 11 characters; limit is 10
+L5X011 error    Line_A/Quoted_Name  name has 11 characters; limit is 10
+L5X011 error    Plain_Unused  name has 12 characters; limit is 10
+L5X011 error    Read_Only_Tag  name has 13 characters; limit is 10
+L5X011 error    Température  name has 11 characters; limit is 10
+L5X012 error    DUP_ONE  name differs only by case from 'Dup_One'
+L5X012 error    line_a  name differs only by case from 'Line_A'
+L5X012 error    Line_A/main  name differs only by case from 'Main'
+L5X020 error    Dig_Alm  digital alarm has no DM message text
+L5X020 error    Mix_Alm/HH  analog limit HH is enabled but has no message text
+L5X020 error    Mix_Alm/L  analog limit L is enabled but has no message text
+L5X030 warning  Line_A/main  routine has no description
+L5X030 warning  Line_A/No_Type  routine has no description
+L5X030 warning  Line_A/Sixteen  routine has no description
+L5X031 warning  Line_A/Half rung 1  rung has no comment
+L5X031 warning  Line_A/main rung 0  rung has no comment
+L5X031 warning  Line_A/Main rung 2  rung has no comment
+L5X031 warning  Line_A/Main rung 3  rung has no comment
+L5X031 warning  Line_A/Thirds rung 1  rung has no comment
+L5X031 warning  Line_A/Thirds rung 2  rung has no comment
+L5X032 warning  Line_A/Half  comment coverage 50.0% is below 60%
+L5X032 warning  Line_A/Main  comment coverage 50.0% is below 60%
+L5X032 warning  Line_A/main  comment coverage 0.0% is below 60%
+L5X032 warning  Line_A/Sixteen  comment coverage 6.2% is below 60%
+L5X032 warning  Line_A/Thirds  comment coverage 33.3% is below 60%
+L5X033 warning  line_a  program has no description
+L5X040 error    Line_A/Local_Gone  alias target 'Nowhere.Bit' does not exist in scope
+L5X041 error    Line_A/Blocks  operand 'Fbd_Ghost' is not a declared tag
+L5X041 error    Line_A/Calc line 2  operand 'msg' is not a declared tag
+L5X041 error    Line_A/Calc line 3  operand 'x' is not a declared tag
+L5X041 error    Line_A/Calc line 3  operand 'y' is not a declared tag
+L5X041 error    Line_A/Main rung 1  operand 'T' is not a declared tag
+L5X041 error    Line_A/Main rung 1  operand 's' is not a declared tag
+L5X041 error    Line_A/Main rung 2  operand 'Ghost' is not a declared tag
+L5X041 error    Line_A/Main rung 2  operand 'Ghost2' is not a declared tag
+L5X041 error    Line_A/Main rung 3  operand 'Missing_Idx' is not a declared tag
+L5X041 error    Line_A/Main rung 3  operand 'Phantom' is not a declared tag
+L5X041 error    Line_A/Sixteen line 1  operand 'a' is not a declared tag
+findings: 24 error, 40 warning, 0 info
+routines not analyzed: 2 (XYZ, untyped)

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="1.00" TargetName="DEMO_PLC1" TargetType="Controller" ContainsContext="false">
+<Controller Use="Target" Name="DEMO_PLC1" ProcessorType="DEMO-CPU">
+<DataTypes>
+<DataType Name="Recipe_Type" Family="NoFamily" Class="User" />
+</DataTypes>
+<AddOnInstructionDefinitions>
+<AddOnInstructionDefinition Name="Valve_Ctl" />
+</AddOnInstructionDefinitions>
+<Tags>
+<Tag Name="Start_PB" TagType="Base" DataType="BOOL" ExternalAccess="Read/Write">
+<Description><![CDATA[Start push button]]></Description>
+</Tag>
+<Tag Name="Stop_PB" TagType="Base" DataType="BOOL" ExternalAccess="Read/Write">
+<Description><![CDATA[Stop push button]]></Description>
+</Tag>
+<Tag Name="Motor_Run" TagType="Base" DataType="BOOL" ExternalAccess="Read/Write">
+<Description><![CDATA[Main motor run]]></Description>
+</Tag>
+<Tag Name="Run_Lamp" TagType="Alias" AliasFor="Motor_Run" ExternalAccess="Read/Write">
+<Description><![CDATA[Run lamp, alias of Motor_Run]]></Description>
+</Tag>
+<Tag Name="Bad_Alias" TagType="Alias" AliasFor="Missing_Tag" ExternalAccess="Read/Write">
+<Description><![CDATA[Alias to a tag that does not exist]]></Description>
+</Tag>
+<Tag Name="Spare_Bool" TagType="Base" DataType="BOOL" ExternalAccess="None">
+<Description><![CDATA[Spare bit, not used]]></Description>
+</Tag>
+<Tag Name="HMI_Setpoint" TagType="Base" DataType="REAL" ExternalAccess="Read/Write">
+<Description><![CDATA[Setpoint written by the HMI]]></Description>
+</Tag>
+<Tag Name="tank_temp" TagType="Base" DataType="REAL" ExternalAccess="Read/Write">
+<Description><![CDATA[Tank temperature]]></Description>
+</Tag>
+<Tag Name="Motor__Speed" TagType="Base" DataType="REAL" ExternalAccess="Read/Write">
+<Description><![CDATA[Motor speed]]></Description>
+</Tag>
+<Tag Name="Conveyor_Infeed_Photo_Eye_Block_Delay_Tmr" TagType="Base" DataType="TIMER" ExternalAccess="Read/Write">
+<Description><![CDATA[Infeed photo eye delay timer]]></Description>
+</Tag>
+<Tag Name="Line_Speed" TagType="Base" DataType="REAL" ExternalAccess="Read/Write">
+<Description><![CDATA[Line speed]]></Description>
+</Tag>
+<Tag Name="LINE_SPEED" TagType="Base" DataType="REAL" ExternalAccess="Read/Write">
+<Description><![CDATA[Line speed copy]]></Description>
+</Tag>
+<Tag Name="Tank_Level" TagType="Base" DataType="REAL" ExternalAccess="Read/Write">
+<Description><![CDATA[Tank level raw]]></Description>
+</Tag>
+<Tag Name="Conv_Fwd" TagType="Base" DataType="BOOL" ExternalAccess="Read/Write">
+<Description><![CDATA[Conveyor forward]]></Description>
+</Tag>
+<Tag Name="Conv_Mask" TagType="Base" DataType="DINT[2]" ExternalAccess="Read/Write">
+<Description><![CDATA[Conveyor mask words]]></Description>
+</Tag>
+<Tag Name="Blend_Out" TagType="Base" DataType="REAL" ExternalAccess="Read/Write">
+<Description><![CDATA[Blend output]]></Description>
+</Tag>
+<Tag Name="Low_Flow_Alm" TagType="Base" DataType="ALARM_DIGITAL" ExternalAccess="Read/Write">
+<Description><![CDATA[Low flow alarm]]></Description>
+<Data Format="Alarm">
+<AlarmDigitalParameters Severity="500" />
+<AlarmConfig><Messages><Message Type="DM"><Text><![CDATA[]]></Text></Message></Messages></AlarmConfig>
+</Data>
+</Tag>
+<Tag Name="Tank_Level_Alm" TagType="Base" DataType="ALARM_ANALOG" ExternalAccess="Read/Write">
+<Description><![CDATA[Tank level alarm]]></Description>
+<Data Format="Alarm">
+<AlarmAnalogParameters HHEnabled="true" HEnabled="true" LEnabled="false" LLEnabled="false" />
+<AlarmConfig><Messages><Message Type="HH"><Text><![CDATA[Tank level high high]]></Text></Message><Message Type="H"><Text><![CDATA[]]></Text></Message></Messages></AlarmConfig>
+</Data>
+</Tag>
+<Tag Name="Hi_Press_Alm" TagType="Base" DataType="ALARM_DIGITAL" ExternalAccess="Read/Write">
+<Description><![CDATA[High pressure alarm]]></Description>
+<Data Format="Alarm">
+<AlarmDigitalParameters Severity="500" />
+<AlarmConfig><Messages><Message Type="DM"><Text><![CDATA[Pressure high]]></Text></Message></Messages></AlarmConfig>
+</Data>
+</Tag>
+</Tags>
+<Programs>
+<Program Name="MainProgram" MainRoutineName="MainProgram_Main" Type="Normal">
+<Description><![CDATA[Main line logic]]></Description>
+<Tags>
+<Tag Name="Step_Index" TagType="Base" DataType="DINT" ExternalAccess="Read/Write">
+<Description><![CDATA[Sequence step index]]></Description>
+</Tag>
+<Tag Name="Tank_Level_Pct" TagType="Base" DataType="REAL" ExternalAccess="Read/Write">
+<Description><![CDATA[Tank level in percent]]></Description>
+</Tag>
+</Tags>
+<Routines>
+<Routine Name="MainRoutine" Type="RLL">
+<Description><![CDATA[Motor start/stop and alarms]]></Description>
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment><![CDATA[Start/stop seal-in through the run lamp alias]]></Comment>
+<Text><![CDATA[[XIC(Start_PB),XIC(Run_Lamp)]XIO(Stop_PB)OTE(Run_Lamp);]]></Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Comment><![CDATA[Drive the conveyor forward when running]]></Comment>
+<Text><![CDATA[XIC(Run_Lamp)OTE(Conv_Fwd);]]></Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Text><![CDATA[[XIC(Low_Flow_Alm.InAlarm),XIC(Hi_Press_Alm.InAlarm)]OTU(Run_Lamp);]]></Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Comment><![CDATA[Tank level alarm stops the motor]]></Comment>
+<Text><![CDATA[XIC(Tank_Level_Alm.InAlarm)OTU(Run_Lamp);]]></Text>
+</Rung>
+<Rung Number="4" Type="N">
+<Comment><![CDATA[Copy line speed]]></Comment>
+<Text><![CDATA[MOV(Line_Speed,LINE_SPEED);]]></Text>
+</Rung>
+<Rung Number="5" Type="N">
+<Text><![CDATA[MUL(Motor__Speed,2.5,tank_temp);]]></Text>
+</Rung>
+</RLLContent>
+</Routine>
+<Routine Name="Conveyor" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment><![CDATA[Infeed delay timer]]></Comment>
+<Text><![CDATA[XIC(Run_Lamp)TON(Conveyor_Infeed_Photo_Eye_Block_Delay_Tmr,?,?);]]></Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Text><![CDATA[XIC(Conveyor_Infeed_Photo_Eye_Block_Delay_Tmr.DN)OTL(Conv_Fwd);]]></Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Text><![CDATA[XIC(Ghost_Tag)OTE(Bad_Alias);]]></Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Text><![CDATA[MOV(16#00FF,Conv_Mask[Step_Index]);]]></Text>
+</Rung>
+</RLLContent>
+</Routine>
+<Routine Name="Calc" Type="ST">
+<Description><![CDATA[Tank level scaling]]></Description>
+<STContent>
+<Line Number="0"><![CDATA[// Scale the tank level to percent]]></Line>
+<Line Number="1"><![CDATA[Tank_Level_Pct := Tank_Level / 10.0; (* raw 0-1000 *)]]></Line>
+<Line Number="2"><![CDATA[IF Tank_Level_Pct > 90.0 THEN]]></Line>
+<Line Number="3"><![CDATA[    Step_Index := 1; // high level step]]></Line>
+<Line Number="4"><![CDATA[END_IF;]]></Line>
+</STContent>
+</Routine>
+<Routine Name="Blend" Type="FBD">
+<Description><![CDATA[Blend output]]></Description>
+<FBDContent SheetSize="Letter">
+<Sheet Number="1">
+<IRef ID="0" X="100" Y="100" Operand="Tank_Level" />
+<ORef ID="1" X="300" Y="100" Operand="Blend_Out" />
+</Sheet>
+</FBDContent>
+</Routine>
+<Routine Name="Sequence" Type="SFC">
+<Description><![CDATA[Fill sequence]]></Description>
+<SFCContent SheetSize="Letter">
+<Step ID="0" X="100" Y="100" Operand="Step_000" InitialStep="true" />
+</SFCContent>
+</Routine>
+</Routines>
+</Program>
+<Program Name="Packaging" MainRoutineName="Packaging_Main" Type="Normal">
+<Tags>
+<Tag Name="Local_Count" TagType="Base" DataType="DINT" ExternalAccess="None">
+<Description><![CDATA[Spare counter, not used]]></Description>
+</Tag>
+<Tag Name="Pack_Run" TagType="Base" DataType="BOOL" ExternalAccess="Read/Write">
+<Description><![CDATA[Packer run]]></Description>
+</Tag>
+</Tags>
+<Routines>
+<Routine Name="Pack_Main" Type="RLL">
+<Description><![CDATA[Packer control]]></Description>
+<RLLContent>
+<Rung Number="0" Type="N">
+<Comment><![CDATA[Run the packer with the conveyor]]></Comment>
+<Text><![CDATA[XIC(Conv_Fwd)OTE(Pack_Run);]]></Text>
+</Rung>
+</RLLContent>
+</Routine>
+</Routines>
+</Program>
+</Programs>
+</Controller>
+</RSLogix5000Content>

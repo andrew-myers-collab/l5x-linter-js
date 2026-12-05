@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- synthetic edge-case file -->
+<RSLogix5000Content SchemaRevision="1.0" TargetName='EDGE_PLC' TargetType='Controller' ContainsContext="false">
+<Controller Use="Target" Name="EDGE_PLC">
+<DataTypes>
+<DataType Name="Mix_Type" />
+</DataTypes>
+<AddOnInstructionDefinitions>
+<AddOnInstructionDefinition Name="Pump_Ctl" />
+</AddOnInstructionDefinitions>
+<Tags>
+<Tag Name="Chain_A" TagType="Alias" AliasFor="Chain_B" ExternalAccess="None"><Description>Alias &amp; chain &lt;head&gt;</Description></Tag>
+<Tag Name="Chain_B" TagType="Alias" AliasFor="Chain_C" ExternalAccess="None"><Description>mid</Description></Tag>
+<Tag Name="Chain_C" TagType="Base" DataType="DINT" ExternalAccess="None"><Description>tail</Description></Tag>
+<Tag Name="Prod_Tag" TagType="Produced" DataType="DINT" ExternalAccess="None"/>
+<Tag Name="Cons_Tag" TagType="Consumed" DataType="DINT" ExternalAccess="None"/>
+<Tag Name="Read_Only_Tag" TagType="Base" DataType="DINT" ExternalAccess="Read Only"/>
+<Tag Name="Plain_Unused" TagType="Base" DataType="DINT"/>
+<Tag Name="Shared" TagType="Base" DataType="DINT" ExternalAccess="None"><Description>controller copy</Description></Tag>
+<Tag Name="Arr_Tag" TagType="Base" DataType="DINT[10]" ExternalAccess="None"><Description>array</Description></Tag>
+<Tag Name="Temp&#233;rature" TagType="Base" DataType="REAL" ExternalAccess="Read/Write"><Description>non-ASCII name</Description></Tag>
+<Tag Name="Dup_One" TagType="Base" DataType="DINT" ExternalAccess="Read/Write"/>
+<Tag Name="DUP_ONE" TagType="Base" DataType="DINT" ExternalAccess="Read/Write"/>
+<Tag Name="Mix_Alm" TagType="Base" DataType="ALARM_ANALOG" ExternalAccess="Read/Write"><Description>all limits</Description>
+<Data Format="Alarm">
+<AlarmAnalogParameters HHEnabled="TRUE" HEnabled="true" LEnabled="true" LLEnabled="false"/>
+<AlarmConfig><Messages><Message Type="HH"><Text>   </Text></Message><Message Type="H"><Text>High</Text></Message><Message Type="LL"><Text>Never used</Text></Message></Messages></AlarmConfig>
+</Data>
+</Tag>
+<Tag Name="Dig_Alm" TagType="Base" DataType="ALARM_DIGITAL" ExternalAccess="Read/Write"><Description>no messages at all</Description>
+<Data Format="Alarm"><AlarmDigitalParameters Severity="1"/></Data>
+</Tag>
+</Tags>
+<Programs>
+<Program Name="Line_A" Type="Normal">
+<Description>Line A</Description>
+<Tags>
+<Tag Name="Shared" TagType="Base" DataType="DINT" ExternalAccess="None"/>
+<Tag Name="Local_Alias" TagType="Alias" AliasFor="Arr_Tag[2]" ExternalAccess="None"><Description>to controller array</Description></Tag>
+<Tag Name="Local_Gone" TagType="Alias" AliasFor="Nowhere.Bit" ExternalAccess="None"/>
+<Tag Name="Local_Used" TagType="Base" DataType="DINT" ExternalAccess="None"/>
+<Tag Name="Quoted_Name" TagType="Base" DataType="DINT" ExternalAccess="None"/>
+<Tag Name="Commented_Name" TagType="Base" DataType="DINT" ExternalAccess="None"/>
+</Tags>
+<Routines>
+<Routine Name="Main" Type="RLL">
+<Description>main</Description>
+<RLLContent>
+<Rung Number="0"><Comment>Uses the shadow tag and the alias chain</Comment><Text><![CDATA[XIC(Shared)OTE(Chain_A);]]></Text></Rung>
+<Rung Number="1"><Comment>Pump AOI, data type, members, hex, float</Comment><Text><![CDATA[Pump_Ctl(Local_Alias,Mix_Type,Local_Used.Bit,16#FF_00,2#1010,8#17,1.5e3,T#5s);]]></Text></Rung>
+<Rung Number="2"><Text><![CDATA[XIC(Ghost)XIC(ghost)XIC(Ghost2);]]></Text></Rung>
+<Rung Number="3"><Text><![CDATA[XIC(Arr_Tag[Local_Used])OTE(Missing_Idx[Phantom]);]]></Text></Rung>
+</RLLContent>
+</Routine>
+<Routine Name="Calc" Type="ST">
+<Description>structured text</Description>
+<STContent>
+<Line Number="0"><![CDATA[(* block comment starts here, Commented_Name is only in a comment]]></Line>
+<Line Number="1"><![CDATA[still inside, Commented_Name again *)]]></Line>
+<Line Number="2"><![CDATA[msg := 'Quoted_Name inside a string';]]></Line>
+<Line Number="3"><![CDATA[IF TRUE AND NOT FALSE THEN x := y MOD 2; END_IF;]]></Line>
+<Line Number="4"><![CDATA[/* c-style */ Chain_C := Prod_Tag; // tail]]></Line>
+</STContent>
+</Routine>
+<Routine Name="Sixteen" Type="ST">
+<STContent>
+<Line Number="0"><![CDATA[// only one comment]]></Line>
+<Line Number="1"><![CDATA[a := 1;]]></Line>
+<Line Number="2"><![CDATA[a := 1;]]></Line>
+<Line Number="3"><![CDATA[a := 1;]]></Line>
+<Line Number="4"><![CDATA[a := 1;]]></Line>
+<Line Number="5"><![CDATA[a := 1;]]></Line>
+<Line Number="6"><![CDATA[a := 1;]]></Line>
+<Line Number="7"><![CDATA[a := 1;]]></Line>
+<Line Number="8"><![CDATA[a := 1;]]></Line>
+<Line Number="9"><![CDATA[a := 1;]]></Line>
+<Line Number="10"><![CDATA[a := 1;]]></Line>
+<Line Number="11"><![CDATA[a := 1;]]></Line>
+<Line Number="12"><![CDATA[a := 1;]]></Line>
+<Line Number="13"><![CDATA[a := 1;]]></Line>
+<Line Number="14"><![CDATA[a := 1;]]></Line>
+<Line Number="15"><![CDATA[a := 1;]]></Line>
+</STContent>
+</Routine>
+<Routine Name="Empty_St" Type="ST"><Description>no lines</Description><STContent/></Routine>
+<Routine Name="Thirds" Type="RLL"><Description>one of three</Description>
+<RLLContent>
+<Rung Number="0"><Comment>c</Comment><Text><![CDATA[NOP();]]></Text></Rung>
+<Rung Number="1"><Text><![CDATA[NOP();]]></Text></Rung>
+<Rung Number="2"><Text><![CDATA[NOP();]]></Text></Rung>
+</RLLContent></Routine>
+<Routine Name="Half" Type="RLL"><Description>exactly 50 percent</Description>
+<RLLContent>
+<Rung Number="0"><Comment>c</Comment><Text><![CDATA[NOP();]]></Text></Rung>
+<Rung Number="1"><Text><![CDATA[NOP();]]></Text></Rung>
+</RLLContent></Routine>
+<Routine Name="Blocks" Type="FBD"><Description>fbd</Description>
+<FBDContent><Sheet Number="1"><IRef ID="0" Operand="Arr_Tag[3].Bit"/><Block ID="1" Operand="Pump_Ctl"/><ORef ID="2" Operand="Fbd_Ghost"/></Sheet></FBDContent>
+</Routine>
+<Routine Name="Odd_Type" Type="XYZ"><Description>unknown</Description></Routine>
+<Routine Name="No_Type"/>
+<Routine Name="main" Type="RLL"><RLLContent><Rung><Text>NOP();</Text></Rung></RLLContent></Routine>
+</Routines>
+</Program>
+<Program Name="line_a" Type="Normal">
+<Routines>
+<Routine Name="Bad__Name" Type="RLL"><Description>d</Description><RLLContent><Rung Number="x"><Comment>c</Comment><Text>XIC(Shared)NOP();</Text></Rung></RLLContent></Routine>
+</Routines>
+</Program>
+</Programs>
+</Controller>
+</RSLogix5000Content>

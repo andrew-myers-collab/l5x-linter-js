@@ -1,0 +1,61 @@
+L5X001 warning  Line_A/Commented_Name  tag is never referenced in logic
+L5X001 warning  Line_A/Local_Gone  tag is never referenced in logic
+L5X001 warning  Line_A/Quoted_Name  tag is never referenced in logic
+L5X001 warning  Plain_Unused  tag is never referenced in logic
+L5X002 info     Cons_Tag  tag is not referenced in logic (external use possible)
+L5X002 info     Dig_Alm  tag is not referenced in logic (external use possible)
+L5X002 info     DUP_ONE  tag is not referenced in logic (external use possible)
+L5X002 info     Dup_One  tag is not referenced in logic (external use possible)
+L5X002 info     Mix_Alm  tag is not referenced in logic (external use possible)
+L5X002 info     Read_Only_Tag  tag is not referenced in logic (external use possible)
+L5X002 info     Température  tag is not referenced in logic (external use possible)
+L5X010 warning  line_a  name does not match the program naming rule
+L5X010 warning  line_a/Bad__Name  name does not match the routine naming rule
+L5X010 warning  Line_A/main  name does not match the routine naming rule
+L5X010 warning  Température  name does not match the tag naming rule
+L5X012 error    DUP_ONE  name differs only by case from 'Dup_One'
+L5X012 error    line_a  name differs only by case from 'Line_A'
+L5X012 error    Line_A/main  name differs only by case from 'Main'
+L5X020 error    Dig_Alm  digital alarm has no DM message text
+L5X020 error    Mix_Alm/HH  analog limit HH is enabled but has no message text
+L5X020 error    Mix_Alm/L  analog limit L is enabled but has no message text
+L5X030 warning  Line_A/main  routine has no description
+L5X030 warning  Line_A/No_Type  routine has no description
+L5X030 warning  Line_A/Sixteen  routine has no description
+L5X031 warning  Line_A/Half rung 1  rung has no comment
+L5X031 warning  Line_A/main rung 0  rung has no comment
+L5X031 warning  Line_A/Main rung 2  rung has no comment
+L5X031 warning  Line_A/Main rung 3  rung has no comment
+L5X031 warning  Line_A/Thirds rung 1  rung has no comment
+L5X031 warning  Line_A/Thirds rung 2  rung has no comment
+L5X032 warning  Line_A/main  comment coverage 0.0% is below 50%
+L5X032 warning  Line_A/Sixteen  comment coverage 6.2% is below 50%
+L5X032 warning  Line_A/Thirds  comment coverage 33.3% is below 50%
+L5X033 warning  line_a  program has no description
+L5X034 info     Cons_Tag  tag has no description
+L5X034 info     DUP_ONE  tag has no description
+L5X034 info     Dup_One  tag has no description
+L5X034 info     Line_A/Commented_Name  tag has no description
+L5X034 info     Line_A/Local_Gone  tag has no description
+L5X034 info     Line_A/Local_Used  tag has no description
+L5X034 info     Line_A/Quoted_Name  tag has no description
+L5X034 info     Line_A/Shared  tag has no description
+L5X034 info     Plain_Unused  tag has no description
+L5X034 info     Prod_Tag  tag has no description
+L5X034 info     Read_Only_Tag  tag has no description
+L5X040 error    Line_A/Local_Gone  alias target 'Nowhere.Bit' does not exist in scope
+L5X041 error    Line_A/Blocks  operand 'Fbd_Ghost' is not a declared tag
+L5X041 error    Line_A/Calc line 2  operand 'msg' is not a declared tag
+L5X041 error    Line_A/Calc line 3  operand 'x' is not a declared tag
+L5X041 error    Line_A/Calc line 3  operand 'y' is not a declared tag
+L5X041 error    Line_A/Main rung 1  operand 'T' is not a declared tag
+L5X041 error    Line_A/Main rung 1  operand 's' is not a declared tag
+L5X041 error    Line_A/Main rung 2  operand 'Ghost' is not a declared tag
+L5X041 error    Line_A/Main rung 2  operand 'Ghost2' is not a declared tag
+L5X041 error    Line_A/Main rung 3  operand 'Missing_Idx' is not a declared tag
+L5X041 error    Line_A/Main rung 3  operand 'Phantom' is not a declared tag
+L5X041 error    Line_A/Sixteen line 1  operand 'a' is not a declared tag
+L5X091 info     Line_A/No_Type  untyped routine not analyzed; L5X001 results may be incomplete
+L5X091 info     Line_A/Odd_Type  XYZ routine not analyzed; L5X001 results may be incomplete
+findings: 18 error, 21 warning, 20 info
+routines not analyzed: 2 (XYZ, untyped)
